@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JJ&Silva - Segurança Premium</title>
+
+    <!-- Fontes do Google (Inter e Montserrat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Arquivos CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Ícones (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Carrossel (Swiper.js) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+</head>
+
+<body>
+
+    <!-- CABEÇALHO (Logo e Navegação) -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="img/Logo1.png" alt="JJ&Silva">
+            </div>
+            <!-- Links de Navegação -->
+            <ul class="nav-links">
+                <li><a href="#inicio" data-i18n="nav_home">Início</a></li>
+                <li><a href="#servicos" data-i18n="nav_services">Serviços</a></li>
+                <li><a href="#sobre" data-i18n="nav_about">Sobre</a></li>
+                <li><a href="#clientes" data-i18n="nav_clients">Clientes</a></li>
+                <li><a href="#contato" class="nav-cta" data-i18n="nav_contact">Contato</a></li>
+
+                <!-- Seletor de Idioma (PT | EN) -->
+                <li class="lang-selector">
+                    <button id="lang-pt" class="lang-btn active">PT</button>
+                    <span>|</span>
+                    <button id="lang-en" class="lang-btn">EN</button>
+                </li>
+            </ul>
+            <!-- Botão do Menu Mobile (Hamburguer) -->
+            <div class="menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- SEÇÃO HERO (Destaque Principal) -->
+        <section id="inicio" class="hero">
+            <div class="hero-overlay"></div> <!-- Máscara escura sobre a imagem -->
+            <div class="hero-content">
+                <span class="hero-badge" data-i18n="hero_badge">Excelência em Segurança</span>
+                <h1 data-i18n="hero_title">Proteção Inteligente para seu Patrimônio</h1>
+                <p data-i18n="hero_subtitle">Soluções de segurança privada de alto padrão para empresas e residências.
+                </p>
+                <div class="hero-buttons">
+                    <!-- <a href="https://wa.me/5511966319837?text=OLA%20gostaria%20de%20fazer%20um%20or%C3%A7amento"
+                        target="_blank" class="btn btn-primary"><i class="fab fa-whatsapp"></i> <span
+                            data-i18n="btn_quote">Fazer Orçamento</span></a> -->
+                    <a href="https://wa.me/5511966319837?text=OLA%20gostaria%20de%20fazer%20um%20or%C3%A7amento"
+                        target="_blank" class="btn btn-secondary" data-i18n="btn_services">Conheça os Serviços</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SERVIÇOS -->
+        <section id="servicos" class="services">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="services_title">Nossas Soluções</h2>
+                    <p data-i18n="services_subtitle">Tecnologia e profissionais qualificados para sua tranquilidade</p>
+                </div>
+                <!-- Grade de Cards de Serviço -->
+                <div class="services-grid">
+                    <!-- Serviço 1 -->
+                    <div class="service-card">
+                        <div class="icon-box">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 data-i18n="service_1_title">Segurança Patrimonial</h3>
+                        <p data-i18n="service_1_desc">Proteção 24/7 com equipe tática treinada para prevenção e ação
+                            imediata em situações de risco.</p>
+                    </div>
+                    <!-- Serviço 2 -->
+                    <div class="service-card">
+                        <div class="icon-box">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 data-i18n="service_2_title">Monitoramento 24h</h3>
+                        <p data-i18n="service_2_desc">Central de monitoramento 24 horas, para melhor atendimento ao
+                            cliente.</p>
+                    </div>
+                    <!-- Serviço 3 -->
+                    <div class="service-card">
+                        <div class="icon-box">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3 data-i18n="service_3_title">Facilities</h3>
+                        <p data-i18n="service_3_desc">Gestão de serviços de limpeza, manutenção e conservação para
+                            ambientes corporativos e residenciais.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SOBRE -->
+        <section id="sobre" class="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <h2 data-i18n="about_title">Líderes em Segurança Privada</h2>
+                        <p data-i18n="about_desc">Com mais de uma década de atuação, a JJ&Silva redefine os padrões de
+                            segurança. Nossa metodologia une inteligência estratégica e tecnologia de ponta para
+                            entregar resultados superiores.</p>
+                        <!-- Estatísticas -->
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-number">+150</span>
+                                <span class="stat-label" data-i18n="stat_clients">Clientes Protegidos</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">98%</span>
+                                <span class="stat-label" data-i18n="stat_satisfaction">Satisfação</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">24h</span>
+                                <span class="stat-label" data-i18n="stat_support">Suporte</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO CLIENTES (Carrossel) -->
+        <section id="clientes" class="clients">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="clients_title">Quem Confia em Nós</h2>
+                </div>
+                <div class="swiper clientSwiper">
+                    <div class="swiper-wrapper">
+                        <!-- Logos dos Clientes -->
+                        <div class="swiper-slide card-slide">
+                            <img src="img/tuti.png" alt="TutiPlast" class="no-invert">
+                        </div>
+                        <div class="swiper-slide card-slide">
+                            <img src="img/Xalingo.png" alt="Xalingo Brinquedos">
+                        </div>
+                        <div class="swiper-slide card-slide">
+                            <img src="img/Dux.png" alt="Dux" class="no-invert">
+                        </div>
+                        <div class="swiper-slide card-slide">
+                            <img src="img/sl.webp" alt="Banco Seguro" class="no-invert">
+                        </div>
+                        <div class="swiper-slide card-slide">
+                            <img src="img/ACE.png" alt="ACE">
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO CONTATO -->
+        <section id="contato" class="contact">
+            <div class="container">
+                <div class="contact-wrapper">
+                    <!-- Informações de Contato -->
+                    <div class="contact-info">
+                        <h2 data-i18n="contact_title">Entre em Contato</h2>
+                        <p data-i18n="contact_subtitle">Estamos prontos para analisar suas necessidades e propor a
+                            melhor solução de segurança.</p>
+                        <ul class="contact-list">
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Itupeva, SP - Brasil</span>
+                            </li>
+                            <li>
+                                <i class="fab fa-whatsapp"></i>
+                                <span>(11) 96631-9837</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <span>jjsilvaseguranca@gmail.com</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Formulário de Envio -->
+                    <!-- Mensagem de Contato Direto -->
+                    <div class="contact-message" style="display: flex; align-items: center; justify-content: center;">
+                        <p data-i18n="contact_direct_msg"
+                            style="font-size: 1.2rem; line-height: 1.6; color: var(--text-light);">Para orçamentos e
+                            dúvidas, por favor entre em contato diretamente pelo nosso WhatsApp ou E-mail.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h2>JJ&Silva</h2>
+                    <p data-i18n="footer_tagline">Segurança Patrimonial</p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/jjsilva.seguranca?igsh=MWs4eHV5bWExdTJxeA==" target="_blank"><i
+                            class="fab fa-instagram"></i></a>
+                    <!--<a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>-->
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 JJ&Silva Segurança. <span data-i18n="footer_rights">Todos os direitos reservados.</span>
+                </p>
+                <p>&copy; Developed by J&L TECNOLOGIA LTDA.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <a href="https://wa.me/5511966319837?text=OLA%20gostaria%20de%20fazer%20um%20or%C3%A7amento" target="_blank"
+        class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="js/EN.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/scroll.js"></script>
+
+    <script src="js/sliders.js"></script>
+</body>
+
+</html>

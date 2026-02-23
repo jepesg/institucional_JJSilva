@@ -1,0 +1,731 @@
+/* 
+================================================================
+   VARIÁVEIS GLOBAIS (ROOT)
+   Definição de cores, fontes e transições padrão para o site.
+================================================================ 
+*/
+:root {
+    --primary-color: #D4AF37;
+    /* Ouro Metálico - Cor de destaque */
+    --primary-hover: #F6C85C;
+    /* Ouro mais claro para hover */
+    --bg-dark: #080808;
+    /* Preto Rico - Fundo principal */
+    --bg-darker: #000000;
+    /* Preto Puro - Variação mais escura */
+    --bg-card: #121212;
+    /* Cinza Muito Escuro - Fundo para cartões */
+    --text-light: #F3F4F6;
+    /* Texto claro (quase branco) */
+    --text-dim: #9CA3AF;
+    /* Texto secundário (cinza) */
+    --font-heading: 'Montserrat', sans-serif;
+    /* Fonte para títulos */
+    --font-body: 'Inter', sans-serif;
+    /* Fonte para corpo de texto */
+    --transition: all 0.3s ease;
+    /* Transição suave padrão */
+}
+
+/* 
+================================================================
+   RESET E ESTILOS BASE
+   Remove e padroniza margens/paddings dos navegadores.
+================================================================ 
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Garante que padding não aumente a largura total */
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Rolagem suave ao clicar em âncoras */
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* Evita rolagem horizontal indesejada */
+}
+
+/* Tipografia Base */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: white;
+}
+
+ul {
+    list-style: none;
+    /* Remove bolinhas das listas */
+}
+
+a {
+    text-decoration: none;
+    /* Remove sublinhado dos links */
+    color: inherit;
+    transition: var(--transition);
+}
+
+img {
+    max-width: 100%;
+    /* Imagens responsivas por padrão */
+    display: block;
+}
+
+/* 
+================================================================
+   UTILITÁRIOS
+   Classes reaproveitáveis em várias partes do site.
+================================================================ 
+*/
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* Centraliza o conteúdo horizontalmente */
+    padding: 0 2rem;
+}
+
+/* Estilos de Botões */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    justify-content: center;
+    /* Centraliza o conteúdo (texto/ícone) */
+}
+
+/* Botão Primário (Dourado) */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--bg-darker);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    /* Efeito de levitação */
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    /* Sombra dourada */
+}
+
+/* Botão Secundário (Transparente com borda) */
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.btn-secondary:hover {
+    border-color: white;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* 
+================================================================
+   BARRA DE NAVEGAÇÃO (NAVBAR)
+   Menu fixo no topo.
+================================================================ 
+*/
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    z-index: 1000;
+    /* Garante que fique acima de tudo */
+    transition: var(--transition);
+    background: transparent;
+    /* Inicialmente transparente */
+}
+
+/* Estado da Navbar quando rolada (Scrolled) */
+.navbar.scrolled {
+    background: rgba(0, 0, 0, 0.9);
+    /* Fundo semi-transparente */
+    backdrop-filter: blur(10px);
+    /* Efeito de vidro (blur) */
+    padding: 0.8rem 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Logo Styles */
+.logo {
+    grid-column: 2;
+    display: flex;
+    justify-content: center;
+}
+
+.logo img {
+    height: 145px;
+    width: auto;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.navbar.scrolled .logo img {
+    height: 80px;
+    /* Reduz um pouco no scroll */
+}
+
+.nav-links {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+    color: var(--primary-color);
+}
+
+/* Botão de destaque na navbar (Contato) */
+.nav-links .nav-cta {
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    opacity: 1;
+}
+
+.nav-links .nav-cta:hover {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+.menu-btn {
+    display: none;
+    /* Escondido em desktop */
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Seletor de Idioma */
+.lang-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 1rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+}
+
+.lang-btn:hover,
+.lang-btn.active {
+    color: var(--primary-color);
+}
+
+/* 
+================================================================
+   SEÇÃO HERO (Principal)
+   Primeira dobra do site com imagem de fundo.
+================================================================ 
+*/
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url('../img/security-bg.jpg') center/cover no-repeat;
+    position: relative;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    /* Cobre toda a área */
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), var(--bg-dark));
+    /* Gradiente para o rodapé */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    /* Quebra linha em telas pequenas */
+}
+
+/* 
+================================================================
+   ESTILOS GERAIS DE SEÇÃO
+================================================================ 
+*/
+section {
+    padding: 6rem 0;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 4rem;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.section-header p {
+    color: var(--text-dim);
+}
+
+/* 
+================================================================
+   SEÇÃO SERVIÇOS
+================================================================ 
+*/
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /* Grade responsiva automática */
+    gap: 2rem;
+}
+
+.service-card {
+    background: var(--bg-card);
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    /* Borda sutil */
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(212, 175, 55, 0.3);
+    /* Borda dourada no hover */
+}
+
+.icon-box {
+    width: 60px;
+    height: 60px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.service-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.service-card p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+}
+
+/* 
+================================================================
+   SEÇÃO SOBRE (About)
+================================================================ 
+*/
+.about {
+    background: var(--bg-darker);
+}
+
+.about-grid {
+    display: grid;
+    gap: 4rem;
+    align-items: center;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 3rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+}
+
+/* 
+================================================================
+   SEÇÃO CLIENTES (Swiper)
+================================================================ 
+*/
+.clients .swiper {
+    padding-bottom: 3rem;
+}
+
+.clients .swiper-slide {
+    background: white;
+    height: 120px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.clients .card-slide {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.clients .card-slide span {
+    font-weight: 700;
+    color: var(--text-dim);
+}
+
+.clients img {
+    max-height: 100%;
+    object-fit: contain;
+    filter: grayscale(100%);
+    /* Preto e branco por padrão */
+    opacity: 0.6;
+    transition: var(--transition);
+}
+
+.clients img:hover,
+.clients img.no-invert {
+    filter: none;
+    /* Colorido no hover */
+    opacity: 1;
+}
+
+.swiper-pagination-bullet {
+    background: var(--primary-color) !important;
+}
+
+/* 
+================================================================
+   SEÇÃO CONTATO
+================================================================ 
+*/
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    /* 1 parte info, 1.5 partes formulário */
+    gap: 4rem;
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 4rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.contact-info ul {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-info li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-dim);
+}
+
+.contact-info i {
+    color: var(--primary-color);
+}
+
+/* Formulário */
+.contact-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    background: var(--bg-dark);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: white;
+    font-family: var(--font-body);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    /* Dourado no foco */
+}
+
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    justify-self: center;
+    width: auto;
+    min-width: 200px;
+    /* Garante tamanho mínimo legível */
+}
+
+
+/* 
+================================================================
+   RODAPÉ (Footer)
+================================================================ 
+*/
+footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 4rem 0 2rem;
+    background: var(--bg-darker);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.footer-brand h2 {
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.footer-brand p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+.footer-social {
+    display: flex;
+    gap: 1rem;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+}
+
+.footer-social a:hover {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+.footer-bottom {
+    text-align: center;
+    color: #6B7280;
+    font-size: 0.85rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 
+================================================================
+   RESPONSIVIDADE (Mobile)
+   Ajustes para telas menores que 768px (Tablets/Celulares).
+================================================================ 
+*/
+@media (max-width: 768px) {
+    .menu-btn {
+        display: block;
+        /* Mostra botão de menu */
+    }
+
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .logo {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .logo img {
+        height: 60px;
+        /* Menor no mobile */
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-dark);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transform: translateY(-150%);
+        /* Esconde menu deslizando para cima */
+        transition: var(--transition);
+        z-index: 999;
+        text-align: center;
+        justify-self: unset;
+        /* Remove grid prop */
+    }
+
+    .nav-links.active {
+        transform: translateY(0);
+        /* Mostra menu */
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+        /* Fonte menor no mobile */
+    }
+
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+        /* Coluna única no formulário */
+        padding: 2rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        /* Coluna única nas estatísticas */
+        text-align: center;
+    }
+}
+
+/* 
+================================================================
+   BOTÃO FLUTUANTE WHATSAPP
+================================================================ 
+*/
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px #999;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+    background-color: #20ba5a;
+    transform: scale(1.1);
+    color: #FFF;
+    box-shadow: 2px 2px 10px rgba(37, 211, 102, 0.5);
+}
+
+.whatsapp-float i {
+    margin-top: 1px;
+    /* Ajuste fino para centralizar verticalmente visualmente */
+}
+
+@media (max-width: 768px) {
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 25px;
+    }
+}
